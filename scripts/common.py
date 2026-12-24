@@ -1,7 +1,7 @@
 """几个脚本共用的小东西：读参数、换坐标、搭网格、认身体。只用 Blender 自带的 bpy 和 numpy。
 
 坐标有两套，别弄混：
-  皮皮的（也是 .glb 里的）：y 朝上，z 朝前。这里的代码都用这一套。
+  宝宝的（也是 .glb 里的）：y 朝上，z 朝前。这里的代码都用这一套。
   Blender 的：z 朝上，脸朝 -y。只在存进 Blender 那一下换过去。
 """
 import argparse
@@ -15,9 +15,9 @@ import bpy
 import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-SIZES = json.load(open(os.path.join(HERE, 'pipi.json'), encoding='utf-8'))
+SIZES = json.load(open(os.path.join(HERE, 'baby.json'), encoding='utf-8'))
 BONES = list(SIZES['bones'])
-RIG, DUMMY, CLOTHES = 'pipi_rig', 'dummy', 'clothes'
+RIG, DUMMY, CLOTHES = 'baby_rig', 'dummy', 'clothes'
 
 
 def parse(parser: argparse.ArgumentParser):
@@ -45,7 +45,7 @@ def to_blender(p):
     return np.stack([p[..., 0], -p[..., 2], p[..., 1]], -1)
 
 
-def to_pipi(p):
+def to_baby(p):
     p = np.asarray(p, float)
     return np.stack([p[..., 0], p[..., 2], -p[..., 1]], -1)
 
@@ -59,7 +59,7 @@ def collection(name):
 
 
 def add_mesh(name, verts, faces, where, uv=None, smooth=True):
-    """verts、uv 按皮皮的坐标给；uv 一个点一个。"""
+    """verts、uv 按宝宝的坐标给；uv 一个点一个。"""
     old = bpy.data.objects.get(name)
     if old is not None:
         bpy.data.objects.remove(old, do_unlink=True)
@@ -106,7 +106,7 @@ def arm_share(p):
 
 
 def mesh_of(obj, pose=False):
-    """拿到一件东西最后的样子（修改器都算上，骨架不算）：点、三角面，皮皮的坐标。"""
+    """拿到一件东西最后的样子（修改器都算上，骨架不算）：点、三角面，宝宝的坐标。"""
     off = [m for m in obj.modifiers if m.type == 'ARMATURE' and m.show_viewport and not pose]
     for m in off:
         m.show_viewport = False
@@ -121,7 +121,7 @@ def mesh_of(obj, pose=False):
     for m in off:
         m.show_viewport = True
     v = np.c_[v.reshape(-1, 3), np.ones(len(v) // 3)] @ np.array(obj.matrix_world).T
-    return to_pipi(v[:, :3]), f.reshape(-1, 3)
+    return to_baby(v[:, :3]), f.reshape(-1, 3)
 
 
 def solids(names=None):

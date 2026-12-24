@@ -23,7 +23,7 @@ MAX_SEND, MAX_OPEN, MAX_LIST = 6 * MB, 40 * MB, 2 * MB
 MAX_FACES, GOOD_FACES = 400000, 100000
 MAX_TEX, GOOD_TEX = 4096, 1024
 MAX_PARTS, MAX_PIECES, MAX_NAMES = 200, 6, 700
-AT = {k: v['at'] for k, v in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'pipi.json'), encoding='utf-8'))['bones'].items()}
+AT = {k: v['at'] for k, v in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'baby.json'), encoding='utf-8'))['bones'].items()}
 BONES = list(AT)
 FLESH = re.compile(r'^(ink_|fur_)?(dummy_.*|body|face|mouth|blush|antenna|(eye|hand|foot|ear|wing)_[lr](_fluff)?)([._]\d+)?$', re.I)
 HOW = 'Blender 里用 scripts/export.py 导出就对了（手动导：文件 → 导出 → glTF 2.0，格式选 glTF Binary）'
@@ -166,10 +166,10 @@ def look_bones(r, j):
     used = [str(nodes[k].get('name', '')) for s in skins for k in s.get('joints', [])]
     odd = sorted(set(used) - set(BONES))
     if odd:
-        r.no('other_bones', f'绑了皮皮没有的骨头：{"、".join(odd[:6])}。只有这几根，别改名别另加：{"、".join(BONES)}')
+        r.no('other_bones', f'绑了宝宝没有的骨头：{"、".join(odd[:6])}。只有这几根，别改名别另加：{"、".join(BONES)}')
         return
     if not skins:
-        r.hmm('没绑骨头。收是收，皮皮一动，衣服就留在原地了')
+        r.hmm('没绑骨头。收是收，宝宝一动，衣服就留在原地了')
         return
     up = {c: i for i, q in enumerate(nodes) for c in q.get('children', [])}
     moved = []
@@ -191,16 +191,16 @@ def look_parts(r, parts):
         r.hmm(f'有 {len(parts)} 块零件，超过 {MAX_PARTS} 块游戏就认不出哪件是哪件了，合一合')
     flesh = [p['name'] for p in parts if FLESH.match(p['name'])]
     if flesh:
-        r.no('body_inside', f'把假人或者皮皮的身子也带出来了：{"、".join(flesh[:6])}。只导出衣服')
+        r.no('body_inside', f'把假人或者宝宝的身子也带出来了：{"、".join(flesh[:6])}。只导出衣服')
     odd = [p['name'] for p in parts if not re.match(r'^[A-Za-z0-9_.\-]{1,40}$', p['name'])]
     if odd:
         r.hmm(f'零件名字只用英文、数字、下划线，40 个字以内，不然整套拆不开：{"、".join(odd[:4])}')
     lo = [min(p['min'][k] for p in parts) for k in range(3)]
     hi = [max(p['max'][k] for p in parts) for k in range(3)]
     if hi[1] - lo[1] > 4 or max(hi[k] - lo[k] for k in range(3)) < .05:
-        r.hmm(f'大小不对劲（高 {hi[1] - lo[1]:.2f}）。皮皮连耳朵高 1.9，单位是米，看看缩放')
+        r.hmm(f'大小不对劲（高 {hi[1] - lo[1]:.2f}）。宝宝连耳朵高 1.9，单位是米，看看缩放')
     elif lo[1] < -.15 or hi[1] > 2.6 or max(-lo[0], hi[0], -lo[2], hi[2]) > 2:
-        r.hmm(f'衣服不在皮皮身上（高 {lo[1]:.2f} 到 {hi[1]:.2f}）。看看是不是躺倒了，或者挪开了')
+        r.hmm(f'衣服不在宝宝身上（高 {lo[1]:.2f} 到 {hi[1]:.2f}）。看看是不是躺倒了，或者挪开了')
 
 
 def look_pieces(r, parts):

@@ -3,7 +3,7 @@
   blender -b -P scripts/photos.py -- work/my_coat.glb --out work/photos
   加 --move   再拍两张动着的：招手、迈步，看袖口裤脚有没有穿帮
   加 --close  再凑近拍一张正面，看针脚和布纹
-  加 --body 身体文件.glb   穿在真的皮皮身上拍（照片别外传）
+  加 --body 身体文件.glb   穿在真的宝宝身上拍（照片别外传）
 
 拍完一定自己打开看：有没有戳出来、露馅、透空的地方。好不好看，拿给妈妈看。
 """
@@ -115,7 +115,7 @@ def studio(size, samples):
 
 
 def shoot(eye, turn, yaw, path, high=.75, look=.98, far=6.2, lens=74, x=0):
-    """镜头和灯一起绕着皮皮转，四面的光就一样。"""
+    """镜头和灯一起绕着宝宝转，四面的光就一样。"""
     eye.data.lens = lens
     eye.location = (x, -far, look + high)
     eye.rotation_euler = (Vector((x, 0, look)) - eye.location).to_track_quat('-Z', 'Y').to_euler()
@@ -125,7 +125,7 @@ def shoot(eye, turn, yaw, path, high=.75, look=.98, far=6.2, lens=74, x=0):
 
 
 def pose(**turns):
-    """turns：{骨头: (绕哪根轴, 多少度, 抬多高)}，轴是皮皮的坐标。空着就是站好。"""
+    """turns：{骨头: (绕哪根轴, 多少度, 抬多高)}，轴是宝宝的坐标。空着就是站好。"""
     rig = bpy.data.objects[RIG]
     for b in rig.pose.bones:
         axis, deg, up = turns.get(b.name, ((0, 1, 0), 0, 0))

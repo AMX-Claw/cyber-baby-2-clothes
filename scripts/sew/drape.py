@@ -5,7 +5,7 @@ loose 是布比样子大多少，多出来的自己变成褶子。.05 有细细�
 import bpy
 import numpy as np
 
-from common import to_blender, to_pipi
+from common import to_blender, to_baby
 
 
 def _add(name, v, f):
@@ -70,7 +70,7 @@ def drape(pieces, pin, walls, loose=.05, frames=45, gravity=.3, stiff=8., bend=.
     me = cloth.evaluated_get(bpy.context.evaluated_depsgraph_get()).data
     out = np.empty(len(first) * 3)
     me.vertices.foreach_get('co', out)
-    out = to_pipi(out.reshape(-1, 3))[same]
+    out = to_baby(out.reshape(-1, 3))[same]
     for o in made:
         data = o.data
         bpy.data.objects.remove(o, do_unlink=True)

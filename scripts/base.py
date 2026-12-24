@@ -3,7 +3,7 @@
   blender -b -P scripts/base.py -- --out work/base.blend
   blender -b -P scripts/base.py -- --out work/base.blend --body 身体文件.glb
 
---body 是「身体文件放这儿」：凭自家钥匙下来的那一个。有了它，假人就换成真的身子。
+--body 是「身体文件放这儿」：用游戏 MCP 的 body_file 拿到的那一个。有了它，假人就换成真的身子。
 ⛔ 身体文件只留在自己电脑上，别传给别人，别放进仓库。
 """
 import argparse
@@ -123,6 +123,13 @@ def real_body(path, where):
             uv = np.empty(len(o.data.loops) * 2, 'f4')
             o.data.uv_layers[0].data.foreach_get('uv', uv)
             copy.data.uv_layers.new(name='UVMap').data.foreach_set('uv', uv)
+        for c in o.data.color_attributes:                     # 身上的颜色是一点一点描在点上的，不带过来会变成黑的
+            n = len(o.data.loops) if c.domain == 'CORNER' else len(o.data.vertices)
+            if n != (len(copy.data.loops) if c.domain == 'CORNER' else len(copy.data.vertices)):
+                continue
+            rgb = np.empty(n * 4, 'f4')
+            c.data.foreach_get('color', rgb)
+            copy.data.color_attributes.new(c.name, c.data_type, c.domain).data.foreach_set('color', rgb)
         keep.append(copy)
     for o in new:
         bpy.data.objects.remove(o, do_unlink=True)

@@ -75,13 +75,13 @@ def settle(o):
     o.matrix_world.identity()
     odd = [n for n in names if n.startswith('b_') and n not in BONES]
     if odd:
-        raise SystemExit(f'{o.name} 绑了皮皮没有的骨头：{"、".join(odd)}。只有这几根：{"、".join(BONES)}')
+        raise SystemExit(f'{o.name} 绑了宝宝没有的骨头：{"、".join(odd)}。只有这几根：{"、".join(BONES)}')
     for g in list(o.vertex_groups):
         if g.name not in BONES:
             o.vertex_groups.remove(g)
     v = np.empty(len(me.vertices) * 3)
     me.vertices.foreach_get('co', v)
-    v = to_pipi(v.reshape(-1, 3))
+    v = to_baby(v.reshape(-1, 3))
     loose = [q.index for q in me.vertices if not any(g.weight > 1e-4 for g in q.groups)]
     if len(loose) == len(v):
         bind(o, weights(o.name, v))
@@ -117,7 +117,7 @@ def outline(o, v, where):
 
 
 def room(parts, wide=128, high=64):
-    """皮皮有毛。每个方向看一眼布离皮多远，烤成一张小图带上，游戏就知道毛在布底下只能长多长，不会从布里戳出来。"""
+    """宝宝有毛。每个方向看一眼布离皮多远，烤成一张小图带上，游戏就知道毛在布底下只能长多长，不会从布里戳出来。"""
     c = np.array([0, .797, .0195])
     u, w = np.meshgrid((np.arange(wide) + .5) / wide, (np.arange(high) + .5) / high)
     a, t = (u - .5) * 2 * np.pi, w * np.pi
@@ -142,17 +142,17 @@ def room(parts, wide=128, high=64):
 
 
 def tidy(path, extras):
-    """重排一下清单：衣服都挂在 coat 底下，跟骨头一起挂在 pipi 底下。"""
+    """重排一下清单：衣服都挂在 coat 底下，跟骨头一起挂在 baby 底下。"""
     b = open(path, 'rb').read()
     n = struct.unpack('<I', b[12:16])[0]
     j, rest = json.loads(b[20:20 + n]), b[20 + n:]
     top = next(i for i, q in enumerate(j['nodes']) if q.get('name') == RIG)
-    j['nodes'][top]['name'] = 'pipi'
+    j['nodes'][top]['name'] = 'baby'
     kids = j['nodes'][top]['children']
     worn = [i for i in kids if 'mesh' in j['nodes'][i]]
     j['nodes'].append({'name': 'coat', 'children': worn, 'extras': extras})
     j['nodes'][top]['children'] = [i for i in kids if i not in worn] + [len(j['nodes']) - 1]
-    j['asset'] = {'version': '2.0', 'generator': 'pipi-clothes-skill'}
+    j['asset'] = {'version': '2.0', 'generator': 'cyber-baby-2-clothes'}
     for q in j['nodes'] + j.get('meshes', []):
         if q.get('name') != 'coat':
             q.pop('extras', None)

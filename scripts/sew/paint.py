@@ -53,7 +53,7 @@ def bigger(a, h, w):
 
 
 class Cloth:
-    """一块摊平的布。x 往右、y 往上，都是皮皮的单位；bump 是布面高低，最后变成凹凸图。"""
+    """一块摊平的布。x 往右、y 往上，都是宝宝的单位；bump 是布面高低，最后变成凹凸图。"""
 
     def __init__(self, piece, dens, low=70):
         self.p, self.d = piece, dens

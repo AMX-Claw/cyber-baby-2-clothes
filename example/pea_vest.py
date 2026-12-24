@@ -21,7 +21,7 @@ from sew.skin import Skin, smooth_rows
 PEA, LEAF, CREAM, MILK = color('#bdd09d'), color('#8fb163'), color('#fbf1dd'), color('#fff9ec')
 HONEY, POD, BEAN = color('#d6a163'), color('#7da352'), color('#a3c86a')
 
-# ── 尺寸，都是照皮皮量着写的 ──
+# ── 尺寸，都是照宝宝量着写的 ──
 HEM = .355                                             # 背心下摆离地多高
 POCKET = np.array([.420, .522])                        # 口袋的正中
 CELL = .150                                            # 绗缝的菱形格子多大

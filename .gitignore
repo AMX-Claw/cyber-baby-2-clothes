@@ -2,7 +2,7 @@ work/
 __pycache__/
 *.blend
 *.blend1
-# 皮皮的身体，⛔ 放进来
+# 宝宝的身体，⛔ 放进来
 *body*.glb
 *body*.gz
 *.glb.gz

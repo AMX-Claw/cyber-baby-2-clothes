@@ -28,7 +28,7 @@ def save(path, j, data):
 
 
 def extra_bone(j, data):
-    """尾巴骨头：皮皮没有尾巴。"""
+    """尾巴骨头：宝宝没有尾巴。"""
     j['nodes'].append({'name': 'b_tail', 'translation': [0, .3, -.7]})
     root = next(q for q in j['nodes'] if q.get('name') == 'b_root')
     root.setdefault('children', []).append(len(j['nodes']) - 1)
