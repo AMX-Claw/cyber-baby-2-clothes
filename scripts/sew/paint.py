@@ -1,4 +1,4 @@
-"""画布料。塑料感是靠画去掉的，⛔ 靠材质反光：布纹、针脚、软影子、磨白，一层一层叠上去。
+"""画布料：布纹、针脚、软影子、磨白，一层一层叠上去，要哪层用哪层。
 
 每块布摊平了画，尺寸跟身上一样，所以一针多长、线多粗都是真的。颜色一律 0 到 1。
 """
@@ -7,7 +7,7 @@ from mathutils.bvhtree import BVHTree
 
 from .skin import tree, unit
 
-SHADOW = np.array([.77, .60, .47])                    # 暗处往暖棕里走，⛔ 往灰里走
+SHADOW = np.array([.77, .60, .47])                    # 暗处偏什么颜色，这里是暖棕，想换改这一行
 WARM = np.array([1., .99, .95])
 
 
@@ -158,7 +158,7 @@ def satin(c, rgb, d, along, col):
 
 
 def finish(c, rgb, deep=.8, worn=.5):
-    """最后一层：软影子，凹的地方暗一点，拱起来的地方磨得发白。画太重会像脏了。"""
+    """最后一层：软影子，凹的地方暗一点，拱起来的地方磨得发白。deep、worn 是画多重。"""
     rgb = rgb * mix(np.ones(3), SHADOW, np.clip((1 - c.light) * deep, 0, 1))
     r = np.clip(c.ridge, -1.6, 1.6)
     rgb = rgb * mix(np.ones(3), SHADOW, np.clip(-r * .2, 0, .26))

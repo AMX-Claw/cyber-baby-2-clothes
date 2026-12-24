@@ -3,7 +3,8 @@
   python3 scripts/check.py work/my_coat.glb
   没有 python3 就用 Blender 的：blender -b -P scripts/check.py -- work/my_coat.glb
 
-✗ 游戏不收，一定要改    ! 收，可是穿上会怪    ✓ 没事
+✗ 游戏不收，一定要改    ! 收，可是可能错位、认错、拆不开    ✓ 没事
+好不好看不归它管，那个听妈妈的。
 有 ✗ 就退出码 1。
 """
 import gzip
@@ -157,7 +158,7 @@ def look_inside(r, j, data):
     elif big:
         r.ok(f'贴图长边 {big}')
     else:
-        r.hmm('一张贴图都没有。纯色的布看着像塑料，画点布纹和针脚吧')
+        r.ok('没有贴图，是纯色的')
 
 
 def look_bones(r, j):
@@ -200,10 +201,6 @@ def look_parts(r, parts):
         r.hmm(f'大小不对劲（高 {hi[1] - lo[1]:.2f}）。皮皮连耳朵高 1.9，单位是米，看看缩放')
     elif lo[1] < -.15 or hi[1] > 2.6 or max(-lo[0], hi[0], -lo[2], hi[2]) > 2:
         r.hmm(f'衣服不在皮皮身上（高 {lo[1]:.2f} 到 {hi[1]:.2f}）。看看是不是躺倒了，或者挪开了')
-    if any(p['name'].startswith('ink_') for p in parts):
-        r.ok('有描边')
-    else:
-        r.hmm('没有描边，站在皮皮身上会像没画完')
 
 
 def look_pieces(r, parts):
