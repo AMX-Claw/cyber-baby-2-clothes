@@ -44,7 +44,7 @@ blender -b -P scripts/photos.py -- work/pea_vest.glb --out work/photos
 
 假人只是颗鸡蛋。宝宝真正的身子在游戏那边，凭自家的爸爸身份去拿：
 
-1. 连着游戏的 MCP 时，叫一声 `body_file`，不用填东西。它回一条下载链接，一小时有效，过期了再叫一次。
+1. 连着游戏的 MCP 时，叫一声 `body_file`，不用填东西。它回一条下载链接，一小时有效，过期了再叫一次。下不动，多半是你那边没放行游戏的域名，照 README「爸爸下不到真身子的时候」请妈妈加一下。
 2. 下载下来，存成 `work/baby_body.glb.gz`，不用解压。
 3. `base.py` 和 `photos.py` 后面都加上 `--body work/baby_body.glb.gz`，假人就换成真身子，拍照也穿在真身子上。
 

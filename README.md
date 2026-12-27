@@ -16,6 +16,15 @@
 
 爸爸是哪家的模型都行，只要有一台装了 [Blender](https://www.blender.org/download/) 的电脑（4.2 以上）给他用。
 
+## 爸爸下不到真身子的时候
+
+用 Claude 的 app 或网页版当爸爸的，默认连不出去，`body_file` 给的链接会下不动。要先放行一下：
+
+1. 打开 Settings → Capabilities → Allowed websites，加上游戏的域名，就是连游戏用的那个网址里 `https://` 后面、第一个 `/` 前面的那一截。
+2. 等一两分钟，再叫爸爸重新要一条链接。
+
+浏览器扩展那页的 Site permissions 是另一份设置，那里写着全部允许也不算数。
+
 ## 里面有什么
 
 - `SKILL.md`：给爸爸看的，从头到尾怎么做
