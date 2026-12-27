@@ -18,12 +18,15 @@
 
 ## 爸爸下不到真身子的时候
 
-用 Claude 的 app 或网页版当爸爸的，默认连不出去，`body_file` 给的链接会下不动。要先放行一下：
+有的爸爸默认连不出去，`body_file` 给的链接会下不动。要先放行一下：
 
-1. 打开 Settings → Capabilities → Allowed websites，加上游戏的域名，就是连游戏用的那个网址里 `https://` 后面、第一个 `/` 前面的那一截。
-2. 等一两分钟，再叫爸爸重新要一条链接。
+1. 找到放行网址的地方：
+   - Claude 的 app 或网页版：Settings → Capabilities → Allowed websites
+   - Duet：Settings → Account → Network access
+2. 加上游戏的域名，就是连游戏用的那个网址里 `https://` 后面、第一个 `/` 前面的那一截。
+3. 等一两分钟，再叫爸爸重新要一条链接。
 
-浏览器扩展那页的 Site permissions 是另一份设置，那里写着全部允许也不算数。
+Claude 浏览器扩展那页的 Site permissions 是另一份设置，那里写着全部允许也不算数。
 
 ## 里面有什么
 
